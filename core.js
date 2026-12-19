@@ -1,0 +1,23 @@
+function repair(bytes) {
+  if (bytes.includes(0)) throw Error("NUL byte detected. Choose a plain UTF-8 text file.")
+  new TextDecoder('utf-8',{fatal:true}).decode(bytes)
+  const bom = bytes[0]===239 && bytes[1]===187 && bytes[2]===191
+  const out = new Uint8Array(bytes.length)
+  let n=0, pairs=0
+  for(let i=bom?3:0;i<bytes.length;i++){
+    if(bytes[i]===13 && bytes[i+1]===10) pairs++
+    else out[n++]=bytes[i]
+  }
+  return {data:out.slice(0,n),bom,pairs,shebang:out[0]===35 && out[1]===33}
+}
+
+function convert(path) {
+  if (/^[a-z]:[\\/]/i.test(path))
+    return '/mnt/'+path[0].toLowerCase()+'/'+path.slice(3).replaceAll('\\','/')
+  const match = path.match(/^\/mnt\/([a-z])(?:\/(.*))?$/)
+  if (match && !/[\\:*?"<>|]/.test(match[2]||''))
+    return match[1].toUpperCase()+':\\'+(match[2]||'').replaceAll('/','\\')
+  throw Error('Expected a drive path or /mnt/<drive>/ path.')
+}
+
+if(typeof module!=='undefined') module.exports={repair,convert}

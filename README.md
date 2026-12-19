@@ -1,2 +1,11 @@
-# linux-script-doctor
-Fix /bin/bash^M bad interpreter errors, convert CRLF to LF and translate Windows and WSL paths locally in your browser.
+# Linux Script Doctor
+
+[Repair a shell script](https://plushieslolll.github.io/linux-script-doctor/) · [Convert Windows and WSL paths](https://plushieslolll.github.io/linux-script-doctor/wsl.html)
+
+If a script copied from Windows fails with `/bin/bash^M: bad interpreter`, inspect it here. The converter strips a leading UTF-8 BOM and changes CRLF pairs to LF. It preserves standalone carriage returns and leaves the original file untouched. It accepts UTF-8 files up to 8 MiB without NUL bytes.
+
+The WSL converter handles lists of absolute drive paths using default /mnt mounts. It returns plain text without shell quoting.
+
+## Run offline
+
+Download the repository and open index.html or wsl.html. Both pages use local JavaScript with no external dependencies. Run `node test.cjs` on Node 18+ to check the conversion logic.

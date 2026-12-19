@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows to WSL path converter | Convert /mnt/c to C drive</title><meta name="description" content="Convert Windows drive paths to Linux paths under /mnt and back. Paste a whole list, one path per line.">
+<link rel="canonical" href="https://plushieslolll.github.io/linux-script-doctor/wsl.html">
+<meta name="color-scheme" content="dark"><link rel="stylesheet" href="style.css">
+<nav><a href="./">~/ script doctor</a><a href="wsl.html">WSL paths ↗</a></nav>
+<main><small>● LOCAL ONLY &nbsp; / &nbsp; PLUSH</small><h1>Windows ↔ WSL paths</h1><p>Convert Windows drive paths to Linux paths under /mnt and back. Paste a whole list, one path per line.</p>
+<section><label for="paths">Drive or mount paths</label>
+<textarea rows="4" id="paths" spellcheck="false">C:\Users\Ada\My Project
+/mnt/d/code/run.sh</textarea>
+<output id="out" aria-live="polite"></output><button id="copy">Copy paths</button><span id="status" role="status"></span></section>
+<h2>How do I open a Windows path in WSL?</h2><p>With default drive mounts, <code>C:\Users\Ada</code> becomes <code>/mnt/c/Users/Ada</code>. This converter changes separators and the drive prefix. It preserves spaces and returns plain paths without shell quoting. It does not check whether files exist.</p>
+<h2>What about custom mounts?</h2><p>Use <code>wslpath -u 'C:\Users\Ada'</code> inside your distribution to check its actual mapping. UNC shares, relative paths and Linux home directories are outside this converter’s scope.</p></main>
+<footer><a href="https://github.com/plushieslolll/linux-script-doctor">Source on GitHub</a> · No uploads or analytics</footer>
+<script src="core.js"></script><script>
+const el=id=>document.getElementById(id)
+function update(){
+  let ok=true
+  el('status').textContent=''
+  el('out').textContent=el('paths').value.split('\n').map((s,i)=>{
+    if(!s)return ''
+    try{return convert(s)}catch(e){ok=false;return 'Line '+(i+1)+': '+e.message}
+  }).join('\n')
+  el('copy').disabled=!ok||!el('out').textContent.trim()
+}
+el('paths').oninput=update
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(el('out').textContent);el('status').textContent='Copied'}
+  catch{el('status').textContent='Select the output and copy manually.'}
+}
+update()
+</script></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix /bin/bash^M bad interpreter | CRLF to LF converter</title><meta name="description" content="Fix Windows line endings and a leading UTF-8 BOM in shell scripts. Download a corrected copy without sending your file to a server.">
+<link rel="canonical" href="https://plushieslolll.github.io/linux-script-doctor/">
+<meta name="color-scheme" content="dark"><link rel="stylesheet" href="style.css">
+<nav><a href="./">~/ script doctor</a><a href="wsl.html">WSL paths ↗</a></nav>
+<main><small>● LOCAL ONLY &nbsp; / &nbsp; PLUSH</small><h1>Linux Script Doctor</h1><p>Fix Windows line endings and a leading UTF-8 BOM in shell scripts. Download a corrected copy without sending your file to a server.</p>
+<section><label for="file">Choose a UTF-8 script (up to 8 MiB)</label><br>
+<input id="file" type="file"><output id="out" aria-live="polite">Waiting for a file…</output>
+<a id="save" class="button" hidden>Download fixed copy</a></section>
+<h2>Why does Linux say “/bin/bash^M: bad interpreter”?</h2>
+<p>Windows often ends lines with CRLF. Linux can treat the carriage return as part of the interpreter name on the first line. The same issue can make <code>/usr/bin/env</code> look for <code>bash\r</code>. This tool removes the CR in CRLF pairs and strips a leading UTF-8 byte order mark so <code>#!</code> can start at byte zero.</p>
+<h2>Still seeing “Permission denied”?</h2>
+<p>Downloads can lose their executable bit. For a trusted script you own, inspect its mode with <code>ls -l ./fixed-run.sh</code>. To grant yourself execute permission, use <code>chmod u+x ./fixed-run.sh</code> with the actual filename. Check that the interpreter on line one is installed. This page never executes your script.</p></main>
+<footer><a href="https://github.com/plushieslolll/linux-script-doctor">Source on GitHub</a> · No uploads or analytics</footer>
+<script src="core.js"></script><script>
+const el=id=>document.getElementById(id)
+let link,version=0
+el('file').onchange=async()=>{
+  const id=++version, file=el('file').files[0], save=el('save')
+  if(link) URL.revokeObjectURL(link)
+  save.hidden=true
+  el('out').textContent='Waiting for a file…'
+  if(!file)return
+  try{
+    if(file.size>8388608)throw Error('File exceeds 8 MiB.')
+    const bytes=new Uint8Array(await file.arrayBuffer())
+    if(id!==version)return
+    const r=repair(bytes)
+    const changes=r.bom||r.pairs
+    el('out').textContent=[r.pairs+' CRLF pairs',r.bom?'Removed UTF-8 BOM':'No BOM',r.shebang?'Found #! prefix':'No #! prefix',changes?'Review the new copy before use.':'No conversion needed.'].join('\n')
+    if(changes){
+      link=URL.createObjectURL(new Blob([r.data]))
+      save.href=link
+      save.download='fixed-'+file.name
+      save.hidden=false
+    }
+  }catch(e){if(id===version)el('out').textContent=e.message}
+}
+</script></html>
