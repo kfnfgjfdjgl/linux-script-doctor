@@ -6,6 +6,12 @@ If a script copied from Windows fails with `/bin/bash^M: bad interpreter`, inspe
 
 The WSL converter handles lists of absolute drive paths using default /mnt mounts. It returns plain text without shell quoting.
 
+## Linux command examples
+
+[Search all 30 Linux tools](https://plushieslolll.github.io/linux-script-doctor/tools.html) by task or output field. Search for `--jsonl` to see the 26 tools that emit one JSON object per line. Each example includes the command and its output.
+
+For example, open [Linux pressure stalls](https://plushieslolll.github.io/linux-script-doctor/tools.html#linux-psi) to compare a human-readable summary with the numeric `stalled_percent` field.
+
 ## Run offline
 
-Download the repository and open index.html or wsl.html. Both pages use local JavaScript with no external dependencies. Run `node test.cjs` on Node 18+ to check the conversion logic.
+Download the repository and open index.html, wsl.html or tools.html. All three pages use local JavaScript with no external dependencies. Run `node test.cjs` on Node 18+ to check the conversion logic.

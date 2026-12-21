@@ -9,83 +9,122 @@ article:target{border-color:#81f6d2}article{scroll-margin:20px}
 .permalink{font-size:15px;margin-left:12px;color:#ffbfde}
 a:focus-visible,summary:focus-visible{outline:2px solid #81f6d2;outline-offset:4px}
 </style><nav><a href="./">~/ script doctor</a><a href="wsl.html">WSL paths</a><a href="https://github.com/plushieslolll">Follow Plush ↗</a></nav>
-<main><small>PLUSH / TOOLBOX</small><h1>30 Linux tools</h1><p>Search by task. Open a tool’s name to get the script, then run the example in its folder with Python 3.10 or newer.</p>
-<input type="search" id="query" aria-label="Find a Linux tool" placeholder="Try disk, swap, boot or permissions" autocomplete="off">
+<main><small>PLUSH / TOOLBOX</small><h1>30 Linux tools</h1><p>Search by task or type <code>--jsonl</code> to see the 26 tools with JSON Lines output. Open a tool’s name to get the script, then run the example in its folder with Python 3.10 or newer.</p>
+<input type="search" id="query" aria-label="Find a Linux tool" placeholder="Try disk, swap, boot or --jsonl" autocomplete="off">
 <p role="status" id="count"></p><div id="grid"><article id="df-pressure"><small>DISK SPACE AND MOUNTS</small><h2><a href="https://github.com/plushieslolll/df-pressure">df-pressure</a></h2>
-<p>Find full Linux filesystems and inode exhaustion in df output.</p><details><summary>Example</summary><pre>python3 df-pressure.py 90 &lt; example.txt</pre>Output<pre>91% /</pre></details></article>
+<p>Find full Linux filesystems and inode exhaustion in df output.</p><details><summary>Example</summary><pre>python3 df-pressure.py 90 &lt; example.txt</pre>Output<pre>91% /</pre>
+<strong>JSON Lines</strong><pre>python3 df-pressure.py --jsonl 90 &lt; example.txt</pre>Output<pre>{"mount": "/", "used_percent": 91}</pre></details></article>
 <article id="du-top-paths"><small>DISK SPACE AND MOUNTS</small><h2><a href="https://github.com/plushieslolll/du-top-paths">du-top-paths</a></h2>
 <p>Rank disk usage by KiB from Linux du output.</p><details><summary>Example</summary><pre>python3 du-top-paths.py 2 &lt; example.txt</pre>Output<pre>2.00 MiB  cache/
-1.00 MiB  data/</pre></details></article>
+1.00 MiB  data/</pre>
+<strong>JSON Lines</strong><pre>python3 du-top-paths.py --jsonl 2 &lt; example.txt</pre>Output<pre>{"path": "cache/", "size_kib": 2048}
+{"path": "data/", "size_kib": 1024}</pre></details></article>
 <article id="mount-list"><small>DISK SPACE AND MOUNTS</small><h2><a href="https://github.com/plushieslolll/mount-list">mount-list</a></h2>
-<p>Decode Linux mount paths and list read-only filesystems.</p><details><summary>Example</summary><pre>python3 mount-list.py --readonly &lt; example.txt</pre>Output<pre>ro iso9660 /media/Live Disk</pre></details></article>
+<p>Decode Linux mount paths and list read-only filesystems.</p><details><summary>Example</summary><pre>python3 mount-list.py --readonly &lt; example.txt</pre>Output<pre>ro iso9660 /media/Live Disk</pre>
+<strong>JSON Lines</strong><pre>python3 mount-list.py --jsonl --readonly &lt; example.txt</pre>Output<pre>{"path": "/media/Live Disk", "filesystem": "iso9660", "readonly": true}</pre></details></article>
 <article id="linux-fstab-escape"><small>DISK SPACE AND MOUNTS</small><h2><a href="https://github.com/plushieslolll/linux-fstab-escape">linux-fstab-escape</a></h2>
 <p>Escape spaces and tabs in a Linux fstab mount path.</p><details><summary>Example</summary><pre>python3 linux-fstab-escape.py /mnt/media</pre>Output<pre>/mnt/media</pre></details></article>
 <article id="systemd-path-unit"><small>DISK SPACE AND MOUNTS</small><h2><a href="https://github.com/plushieslolll/systemd-path-unit">systemd-path-unit</a></h2>
-<p>Convert absolute Linux mount paths to escaped systemd mount unit names.</p><details><summary>Example</summary><pre>python3 systemd-path-unit.py /mnt/backup-disk</pre>Output<pre>mnt-backup\x2ddisk.mount</pre></details></article>
+<p>Convert absolute Linux mount paths to escaped systemd mount unit names.</p><details><summary>Example</summary><pre>python3 systemd-path-unit.py /mnt/backup-disk</pre>Output<pre>mnt-backup\x2ddisk.mount</pre>
+<strong>JSON Lines</strong><pre>python3 systemd-path-unit.py --jsonl /mnt/backup-disk</pre>Output<pre>{"path": "/mnt/backup-disk", "unit": "mnt-backup\\x2ddisk.mount"}</pre></details></article>
 <article id="linux-file-magic"><small>DISK SPACE AND MOUNTS</small><h2><a href="https://github.com/plushieslolll/linux-file-magic">linux-file-magic</a></h2>
-<p>Identify common Linux compressed files by header without unpacking them.</p><details><summary>Example</summary><pre>python3 linux-file-magic.py linux-file-magic.py</pre>Output<pre>linux-file-magic.py unknown</pre></details></article>
+<p>Identify common Linux compressed files by header without unpacking them.</p><details><summary>Example</summary><pre>python3 linux-file-magic.py linux-file-magic.py</pre>Output<pre>linux-file-magic.py unknown</pre>
+<strong>JSON Lines</strong><pre>python3 linux-file-magic.py --jsonl linux-file-magic.py</pre>Output<pre>{"path": "linux-file-magic.py", "format": "unknown"}</pre></details></article>
 <article id="linux-meminfo"><small>MEMORY AND SWAP</small><h2><a href="https://github.com/plushieslolll/linux-meminfo">linux-meminfo</a></h2>
 <p>Calculate available RAM and swap usage from Linux /proc/meminfo.</p><details><summary>Example</summary><pre>python3 linux-meminfo.py &lt; example.txt</pre>Output<pre>RAM: 4000.0 MiB available of 8000.0 MiB
-Swap: 1000.0 MiB available of 2000.0 MiB</pre></details></article>
+Swap: 1000.0 MiB available of 2000.0 MiB</pre>
+<strong>JSON Lines</strong><pre>python3 linux-meminfo.py --jsonl &lt; example.txt</pre>Output<pre>{"type": "RAM", "total_kib": 8192000, "available_kib": 4096000}
+{"type": "Swap", "total_kib": 2048000, "available_kib": 1024000}</pre></details></article>
 <article id="oom-victims"><small>MEMORY AND SWAP</small><h2><a href="https://github.com/plushieslolll/oom-victims">oom-victims</a></h2>
-<p>List processes killed by the Linux OOM killer and their anonymous RSS.</p><details><summary>Example</summary><pre>python3 oom-victims.py &lt; example.txt</pre>Output<pre>PID 123 worker 4.0 MiB anonymous RSS</pre></details></article>
+<p>List processes killed by the Linux OOM killer and their anonymous RSS.</p><details><summary>Example</summary><pre>python3 oom-victims.py &lt; example.txt</pre>Output<pre>PID 123 worker 4.0 MiB anonymous RSS</pre>
+<strong>JSON Lines</strong><pre>python3 oom-victims.py --jsonl &lt; example.txt</pre>Output<pre>{"pid": 123, "process": "worker", "anon_rss_kib": 4096}</pre></details></article>
 <article id="linux-psi"><small>MEMORY AND SWAP</small><h2><a href="https://github.com/plushieslolll/linux-psi">linux-psi</a></h2>
 <p>Summarize Linux pressure stall information by time window.</p><details><summary>Example</summary><pre>python3 linux-psi.py 60 &lt; example.txt</pre>Output<pre>some: 1.35% stalled over 60s
-full: 0.02% stalled over 60s</pre></details></article>
+full: 0.02% stalled over 60s</pre>
+<strong>JSON Lines</strong><pre>python3 linux-psi.py --jsonl 60 &lt; example.txt</pre>Output<pre>{"kind": "some", "window_seconds": 60, "stalled_percent": 1.35}
+{"kind": "full", "window_seconds": 60, "stalled_percent": 0.02}</pre></details></article>
 <article id="linux-swap-priority"><small>MEMORY AND SWAP</small><h2><a href="https://github.com/plushieslolll/linux-swap-priority">linux-swap-priority</a></h2>
-<p>Rank Linux swap devices by utilization and show activation priorities.</p><details><summary>Example</summary><pre>python3 linux-swap-priority.py &lt; example.txt</pre>Output<pre>50.0% /swapfile priority=-2</pre></details></article>
+<p>Rank Linux swap devices by utilization and show activation priorities.</p><details><summary>Example</summary><pre>python3 linux-swap-priority.py &lt; example.txt</pre>Output<pre>50.0% /swapfile priority=-2</pre>
+<strong>JSON Lines</strong><pre>python3 linux-swap-priority.py --jsonl &lt; example.txt</pre>Output<pre>{"path": "/swapfile", "used_fraction": 0.5, "priority": -2}</pre></details></article>
 <article id="linux-page-size"><small>MEMORY AND SWAP</small><h2><a href="https://github.com/plushieslolll/linux-page-size">linux-page-size</a></h2>
-<p>Convert memory page counts to bytes and MiB for Linux diagnostics.</p><details><summary>Example</summary><pre>python3 linux-page-size.py 4096 4096</pre>Output<pre>16777216 bytes (16.000 MiB)</pre></details></article>
+<p>Convert memory page counts to bytes and MiB for Linux diagnostics.</p><details><summary>Example</summary><pre>python3 linux-page-size.py 4096 4096</pre>Output<pre>16777216 bytes (16.000 MiB)</pre>
+<strong>JSON Lines</strong><pre>python3 linux-page-size.py --jsonl 4096 4096</pre>Output<pre>{"pages": 4096, "page_bytes": 4096, "total_bytes": 16777216}</pre></details></article>
 <article id="linux-kib-convert"><small>MEMORY AND SWAP</small><h2><a href="https://github.com/plushieslolll/linux-kib-convert">linux-kib-convert</a></h2>
-<p>Convert decimal disk capacity to binary Linux storage units.</p><details><summary>Example</summary><pre>python3 linux-kib-convert.py 500 GB</pre>Output<pre>465.661287 GiB</pre></details></article>
+<p>Convert decimal disk capacity to binary Linux storage units.</p><details><summary>Example</summary><pre>python3 linux-kib-convert.py 500 GB</pre>Output<pre>465.661287 GiB</pre>
+<strong>JSON Lines</strong><pre>python3 linux-kib-convert.py --jsonl 500 GB</pre>Output<pre>{"value": "465.6612873077392578125", "unit": "GiB"}</pre></details></article>
 <article id="linux-load-average"><small>CPU AND PROCESSES</small><h2><a href="https://github.com/plushieslolll/linux-load-average">linux-load-average</a></h2>
 <p>Normalize Linux load averages by available CPU count.</p><details><summary>Example</summary><pre>python3 linux-load-average.py 4 2.8 4.0 5.2</pre>Output<pre>1m 0.70 per CPU
 5m 1.00 per CPU
-15m 1.30 per CPU</pre></details></article>
+15m 1.30 per CPU</pre>
+<strong>JSON Lines</strong><pre>python3 linux-load-average.py --jsonl 4 2.8 4.0 5.2</pre>Output<pre>{"minutes": 1, "load": 2.8, "cpus": 4, "per_cpu": 0.7}
+{"minutes": 5, "load": 4.0, "cpus": 4, "per_cpu": 1.0}
+{"minutes": 15, "load": 5.2, "cpus": 4, "per_cpu": 1.3}</pre></details></article>
 <article id="linux-pid-status"><small>CPU AND PROCESSES</small><h2><a href="https://github.com/plushieslolll/linux-pid-status">linux-pid-status</a></h2>
 <p>Summarize process identity and memory from Linux proc status.</p><details><summary>Example</summary><pre>python3 linux-pid-status.py --example</pre>Output<pre>Name demo
 Threads 2
-VmRSS 4096 kB</pre></details></article>
+VmRSS 4096 kB</pre>
+<strong>JSON Lines</strong><pre>python3 linux-pid-status.py --jsonl --example</pre>Output<pre>{"field": "Name", "value": "demo"}
+{"field": "Threads", "value": "2"}
+{"field": "VmRSS", "value": "4096 kB"}</pre></details></article>
 <article id="proc-io-delta"><small>CPU AND PROCESSES</small><h2><a href="https://github.com/plushieslolll/proc-io-delta">proc-io-delta</a></h2>
 <p>Measure Linux process disk read and write counters between two snapshots.</p><details><summary>Example</summary><pre>python3 proc-io-delta.py 5 &lt; example.txt</pre>Output<pre>read_bytes 1.00 KiB/s
-write_bytes 2.00 KiB/s</pre></details></article>
+write_bytes 2.00 KiB/s</pre>
+<strong>JSON Lines</strong><pre>python3 proc-io-delta.py --jsonl 5 &lt; example.txt</pre>Output<pre>{"counter": "read_bytes", "delta_bytes": 5120, "interval_seconds": 5.0}
+{"counter": "write_bytes", "delta_bytes": 10240, "interval_seconds": 5.0}</pre></details></article>
 <article id="cgroup-cpu-quota"><small>CPU AND PROCESSES</small><h2><a href="https://github.com/plushieslolll/cgroup-cpu-quota">cgroup-cpu-quota</a></h2>
-<p>Calculate CPU cores allowed by a Linux cgroup v2 cpu.max quota.</p><details><summary>Example</summary><pre>python3 cgroup-cpu-quota.py 150000 100000</pre>Output<pre>1.5000 CPUs</pre></details></article>
+<p>Calculate CPU cores allowed by a Linux cgroup v2 cpu.max quota.</p><details><summary>Example</summary><pre>python3 cgroup-cpu-quota.py 150000 100000</pre>Output<pre>1.5000 CPUs</pre>
+<strong>JSON Lines</strong><pre>python3 cgroup-cpu-quota.py --jsonl 150000 100000</pre>Output<pre>{"quota_us": 150000, "period_us": 100000}</pre></details></article>
 <article id="cpu-list-mask"><small>CPU AND PROCESSES</small><h2><a href="https://github.com/plushieslolll/cpu-list-mask">cpu-list-mask</a></h2>
 <p>Convert Linux CPU ranges into hexadecimal taskset affinity masks.</p><details><summary>Example</summary><pre>python3 cpu-list-mask.py 0-3,8,10</pre>Output<pre>0x50f</pre></details></article>
 <article id="linux-clock-ticks"><small>CPU AND PROCESSES</small><h2><a href="https://github.com/plushieslolll/linux-clock-ticks">linux-clock-ticks</a></h2>
-<p>Convert Linux process CPU ticks into elapsed CPU time.</p><details><summary>Example</summary><pre>python3 linux-clock-ticks.py 12345 100</pre>Output<pre>123.450000 CPU seconds</pre></details></article>
+<p>Convert Linux process CPU ticks into elapsed CPU time.</p><details><summary>Example</summary><pre>python3 linux-clock-ticks.py 12345 100</pre>Output<pre>123.450000 CPU seconds</pre>
+<strong>JSON Lines</strong><pre>python3 linux-clock-ticks.py --jsonl 12345 100</pre>Output<pre>{"ticks": 12345, "hz": 100, "cpu_microseconds": 123450000}</pre></details></article>
 <article id="systemd-blame-sort"><small>BOOT AND LOGS</small><h2><a href="https://github.com/plushieslolll/systemd-blame-sort">systemd-blame-sort</a></h2>
 <p>Filter slow systemd units by startup time in milliseconds.</p><details><summary>Example</summary><pre>python3 systemd-blame-sort.py 500 &lt; example.txt</pre>Output<pre>63000 ms c.mount
-1320 ms b.service</pre></details></article>
+1320 ms b.service</pre>
+<strong>JSON Lines</strong><pre>python3 systemd-blame-sort.py --jsonl 500 &lt; example.txt</pre>Output<pre>{"unit": "c.mount", "milliseconds": 63000.0}
+{"unit": "b.service", "milliseconds": 1320.0}</pre></details></article>
 <article id="journal-count"><small>BOOT AND LOGS</small><h2><a href="https://github.com/plushieslolll/journal-count">journal-count</a></h2>
 <p>Rank noisy systemd services from journalctl JSON logs.</p><details><summary>Example</summary><pre>python3 journal-count.py &lt; example.txt</pre>Output<pre>2 cups.service
-1 kernel</pre></details></article>
+1 kernel</pre>
+<strong>JSON Lines</strong><pre>python3 journal-count.py --jsonl &lt; example.txt</pre>Output<pre>{"identifier": "cups.service", "count": 2}
+{"identifier": "kernel", "count": 1}</pre></details></article>
 <article id="apt-history-summary"><small>BOOT AND LOGS</small><h2><a href="https://github.com/plushieslolll/apt-history-summary">apt-history-summary</a></h2>
-<p>Summarize Debian and Ubuntu package changes from APT history logs.</p><details><summary>Example</summary><pre>python3 apt-history-summary.py &lt; example.txt</pre>Output<pre>2026-01-01  12:00:00 Upgrade 2 foo bar</pre></details></article>
+<p>Summarize Debian and Ubuntu package changes from APT history logs.</p><details><summary>Example</summary><pre>python3 apt-history-summary.py &lt; example.txt</pre>Output<pre>2026-01-01  12:00:00 Upgrade 2 foo bar</pre>
+<strong>JSON Lines</strong><pre>python3 apt-history-summary.py --jsonl &lt; example.txt</pre>Output<pre>{"date": "2026-01-01  12:00:00", "action": "Upgrade", "packages": ["foo", "bar"]}</pre></details></article>
 <article id="linux-ansi-clean"><small>BOOT AND LOGS</small><h2><a href="https://github.com/plushieslolll/linux-ansi-clean">linux-ansi-clean</a></h2>
 <p>Strip terminal colors and CSI formatting from Linux log text.</p><details><summary>Example</summary><pre>python3 linux-ansi-clean.py --text plain</pre>Output<pre>plain</pre></details></article>
 <article id="linux-epoch"><small>BOOT AND LOGS</small><h2><a href="https://github.com/plushieslolll/linux-epoch">linux-epoch</a></h2>
 <p>Convert Unix timestamps in seconds or milliseconds to UTC and back.</p><details><summary>Example</summary><pre>python3 linux-epoch.py 1700000000000 --ms</pre>Output<pre>2023-11-14T22:13:20+00:00</pre></details></article>
 <article id="linux-uptime-format"><small>BOOT AND LOGS</small><h2><a href="https://github.com/plushieslolll/linux-uptime-format">linux-uptime-format</a></h2>
-<p>Format /proc/uptime seconds into days hours minutes and seconds.</p><details><summary>Example</summary><pre>python3 linux-uptime-format.py 90123.45</pre>Output<pre>1d 01:02:03</pre></details></article>
+<p>Format /proc/uptime seconds into days hours minutes and seconds.</p><details><summary>Example</summary><pre>python3 linux-uptime-format.py 90123.45</pre>Output<pre>1d 01:02:03</pre>
+<strong>JSON Lines</strong><pre>python3 linux-uptime-format.py --jsonl 90123.45</pre>Output<pre>{"days": 1, "hours": 1, "minutes": 2, "seconds": 3, "milliseconds": null}</pre></details></article>
 <article id="chmod-explain"><small>SYSTEM AND SHELL</small><h2><a href="https://github.com/plushieslolll/chmod-explain">chmod-explain</a></h2>
 <p>Decode Linux octal permissions including setuid setgid and sticky bits.</p><details><summary>Example</summary><pre>python3 chmod-explain.py 2750</pre>Output<pre>rwxr-s---
-setgid</pre></details></article>
+setgid</pre>
+<strong>JSON Lines</strong><pre>python3 chmod-explain.py --jsonl 2750</pre>Output<pre>{"mode": "2750", "permissions": "rwxr-s---", "setuid": false, "setgid": true, "sticky": false}</pre></details></article>
 <article id="umask-preview"><small>SYSTEM AND SHELL</small><h2><a href="https://github.com/plushieslolll/umask-preview">umask-preview</a></h2>
 <p>Preview Linux file and directory permissions from a umask.</p><details><summary>Example</summary><pre>python3 umask-preview.py 027</pre>Output<pre>file 0640 rw-r-----
-directory 0750 rwxr-x---</pre></details></article>
+directory 0750 rwxr-x---</pre>
+<strong>JSON Lines</strong><pre>python3 umask-preview.py --jsonl 027</pre>Output<pre>{"kind": "file", "requested": "0666", "mode": "0640", "permissions": "rw-r-----"}
+{"kind": "directory", "requested": "0777", "mode": "0750", "permissions": "rwxr-x---"}</pre></details></article>
 <article id="linux-path-audit"><small>SYSTEM AND SHELL</small><h2><a href="https://github.com/plushieslolll/linux-path-audit">linux-path-audit</a></h2>
 <p>Identify repeated directories and implicit current directory entries in PATH.</p><details><summary>Example</summary><pre>python3 linux-path-audit.py /usr/bin:/bin::/usr/bin</pre>Output<pre>3 empty entry means current directory
-4 duplicates 1 /usr/bin</pre></details></article>
+4 duplicates 1 /usr/bin</pre>
+<strong>JSON Lines</strong><pre>python3 linux-path-audit.py --jsonl /usr/bin:/bin::/usr/bin</pre>Output<pre>{"index": 3, "issue": "empty"}
+{"index": 4, "issue": "duplicate", "path": "/usr/bin", "first_index": 1}</pre></details></article>
 <article id="linux-battery-health"><small>SYSTEM AND SHELL</small><h2><a href="https://github.com/plushieslolll/linux-battery-health">linux-battery-health</a></h2>
-<p>Estimate Linux battery capacity retention from power_supply counters.</p><details><summary>Example</summary><pre>python3 linux-battery-health.py 41500 50000</pre>Output<pre>Capacity relative to design: 83.0%</pre></details></article>
+<p>Estimate Linux battery capacity retention from power_supply counters.</p><details><summary>Example</summary><pre>python3 linux-battery-health.py 41500 50000</pre>Output<pre>Capacity relative to design: 83.0%</pre>
+<strong>JSON Lines</strong><pre>python3 linux-battery-health.py --jsonl 41500 50000</pre>Output<pre>{"full": 41500, "design": 50000, "retention_ratio": 0.83}</pre></details></article>
 <article id="thermal-zones"><small>SYSTEM AND SHELL</small><h2><a href="https://github.com/plushieslolll/thermal-zones">thermal-zones</a></h2>
 <p>Convert Linux thermal zone readings from millidegrees to Celsius and Fahrenheit.</p><details><summary>Example</summary><pre>python3 thermal-zones.py &lt; example.txt</pre>Output<pre>CPU 47.2 C / 117.0 F
-GPU 51.0 C / 123.8 F</pre></details></article>
+GPU 51.0 C / 123.8 F</pre>
+<strong>JSON Lines</strong><pre>python3 thermal-zones.py --jsonl &lt; example.txt</pre>Output<pre>{"sensor": "CPU", "celsius": 47.25}
+{"sensor": "GPU", "celsius": 51.0}</pre></details></article>
 <article id="linux-distro-id"><small>SYSTEM AND SHELL</small><h2><a href="https://github.com/plushieslolll/linux-distro-id">linux-distro-id</a></h2>
 <p>Print Linux distribution name and version from os-release.</p><details><summary>Example</summary><pre>python3 linux-distro-id.py &lt; example.txt</pre>Output<pre>Example Linux
-ID: example version: 1</pre></details></article></div></main>
+ID: example version: 1</pre>
+<strong>JSON Lines</strong><pre>python3 linux-distro-id.py --jsonl &lt; example.txt</pre>Output<pre>{"name": "Example Linux", "id": "example", "version": "1"}</pre></details></article></div></main>
 <script>
 const query=document.querySelector('#query')
 const entries=Array.from(document.querySelectorAll('article'),card=>[card,card.textContent.toLowerCase()])
