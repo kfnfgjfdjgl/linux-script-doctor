@@ -40,4 +40,23 @@ function convert(path) {
   throw Error('Expected a drive path or /mnt/<drive>/ path.')
 }
 
-if(typeof module!=='undefined') module.exports={repair,convert}
+// Selection offsets use UTF-16 indices, just like textarea.setSelectionRange.
+function convertBatch(text) {
+  const errors = []
+  let offset = 0
+  const lines = text.split('\n').map((line, i) => {
+    const start = offset
+    offset += line.length + 1
+    if (!line.trim()) return ''
+    try {
+      return convert(line)
+    } catch (error) {
+      errors.push({line: i + 1, start, end: start + line.length})
+      return 'Line ' + (i + 1) + ': ' + error.message
+    }
+  })
+  const output = lines.join('\n')
+  return {output, errors, canCopy: errors.length === 0 && !!output.trim()}
+}
+
+if(typeof module!=='undefined') module.exports={repair,convert,convertBatch}

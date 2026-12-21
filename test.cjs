@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const {repair,convert}=require('./core.js')
+const {repair,convert,convertBatch}=require('./core.js')
 const encode=s=>new TextEncoder().encode(s)
 const source=encode('\ufeff#!/bin/bash\r\necho café\r\nlast\r')
 const copy=source.slice()
@@ -34,7 +34,7 @@ const mixed=repair(encode('a\rb\r\nc\n'))
 assert.equal(mixed.loneCR,1)
 assert.deepEqual(mixed.data,encode('a\rb\nc\n'))
 assert.equal(repair(encode('a\r\n')).loneCR,0)
-console.log('All checks passed')
+
 
 for (const name of ['a*b', 'a?b', 'a:b', 'a|b', '<file>', 'a\tb', 'a\0b']) {
   for (const path of ['C:/' + name, '"D:/' + name + '"', '/mnt/c/' + name]) {
@@ -42,3 +42,15 @@ for (const name of ['a*b', 'a?b', 'a:b', 'a|b', '<file>', 'a\tb', 'a\0b']) {
   }
 }
 assert.equal(convert('C:/docs/a & b (1).txt'), '/mnt/c/docs/a & b (1).txt')
+
+const paths = 'C:/\u{1f680}\n  \nbad\n/mnt/c/ok\nD:/bad*'
+const batch = convertBatch(paths)
+assert.equal(batch.canCopy, false)
+assert.deepEqual(batch.errors.map(e => e.line), [3, 5])
+assert.deepEqual(batch.errors.map(e => paths.slice(e.start, e.end)), ['bad', 'D:/bad*'])
+assert.match(batch.output, /^Line 3: /m)
+assert.equal(convertBatch(' \n\t').canCopy, false)
+assert.deepEqual(convertBatch('C:/One Two\n  \nD:/ok'), {
+  output: '/mnt/c/One Two\n\n/mnt/d/ok', errors: [], canCopy: true
+})
+console.log('All checks passed')
